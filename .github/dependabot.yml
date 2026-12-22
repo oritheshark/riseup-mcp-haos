@@ -1,0 +1,16 @@
+# Weekly pull requests to keep the pinned versions current.
+# Security fixes still arrive as soon as an advisory is published.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /riseup_mcp/app
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /riseup_mcp
+    schedule:
+      interval: weekly
+    ignore:
+      # Stay on the Node 22 LTS line until it is moved on purpose.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
